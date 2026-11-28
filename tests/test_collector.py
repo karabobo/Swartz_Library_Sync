@@ -160,9 +160,9 @@ def test_beone_and_daiichi_and_generic_adapters():
 
 def test_sources_yaml_and_feishu_card():
     specs = load_sources(Path("sources.yaml"))
-    assert len(specs) >= 9
+    assert len(specs) >= 15
     ids = {s.id for s in specs}
-    assert {"daiichi_sankyo", "beone", "nuvalent", "legend_biotech"}.issubset(ids)
+    assert {"daiichi_sankyo", "beone", "nuvalent", "legend_biotech", "tg_therapeutics", "avidity", "karyopharm", "zymeworks"}.issubset(ids)
 
     settings = Settings(min_year=2025, include_types=("poster", "oral", "presentation"))
     doc_ok = CongressDocument("beone", "BeOne", "Test", "https://x/a.pdf", "https://x", "ASCO", "2026", "poster")

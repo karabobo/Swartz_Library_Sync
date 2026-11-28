@@ -8,18 +8,24 @@
 - **零 Git 脏提交**：增量去重状态保存在 Google Drive `VeraMed_Library/.pharma_congress_state/manifest.json`，不向仓库频繁提交状态文件。
 - **PDF 真实性校验**：上传前严格校验 `%PDF` 文件头与内容大小，过滤失效页面或占位 HTML。
 
-## 首批已验证数据源（`sources.yaml`）
+## 首批已验证数据源（`sources.yaml`，共 15 家）
 | ID | 药企 | 公开入口 | Adapter |
 |---|---|---|---|
 | `daiichi_sankyo` | Daiichi Sankyo (第一三共) | DataSource Congresses (27+ 会议专栏) | `daiichi_sankyo` |
 | `beone` | BeOne Medicines (百济神州) | BeOne MedInfo Congresses & Publications | `beone` |
-| `nuvalent` | Nuvalent | Publications (Sanity CDN) | `html_pdf` |
+| `nuvalent` | Nuvalent | Publications (Sanity CDN) | `sanity_publications` |
 | `nuvation_bio` | Nuvation Bio | Scientific Publications | `html_pdf` |
 | `legend_biotech` | Legend Biotech (传奇生物) | Conference Materials | `html_pdf` |
 | `bicycle` | Bicycle Therapeutics | Science Publications | `html_pdf` |
 | `ideaya` | IDEAYA Biosciences | Publications | `html_pdf` |
 | `adaptimmune` | Adaptimmune | Scientific Publications | `html_pdf` |
 | `immunocore` | Immunocore | Science Publications | `html_pdf` |
+| `tg_therapeutics` | TG Therapeutics | MS/神经免疫 & 血液学 Publications | `html_pdf` |
+| `avidity` | Avidity Biosciences | 神经肌肉 / RNA AOC Publications | `html_pdf` |
+| `aadi` | Aadi Bioscience | 肿瘤 Publications & Abstracts | `html_pdf` |
+| `karyopharm` | Karyopharm Therapeutics | 血液肿瘤 / 妇科肿瘤 Publications | `html_pdf` |
+| `zymeworks` | Zymeworks | HER2 双抗 / ADC Publications | `html_pdf` |
+| `tango_tx` | Tango Therapeutics | 合成致死 / PRMT5 Posters | `html_pdf` |
 
 ## 本地运行
 ```bash

@@ -72,3 +72,51 @@ sources:
     url: https://www.immunocore.com/science
     enabled: true
     notes: Public ImmTAC scientific posters and presentations.
+
+  - id: tg_therapeutics
+    company: TG Therapeutics
+    company_zh: TG Therapeutics
+    adapter: html_pdf
+    url: https://www.tgtherapeutics.com/publications/
+    enabled: true
+    notes: Public MS/neurology & hematology congress posters and presentations (ECTRIMS, AAN, ACTRIMS, ASH, EHA).
+
+  - id: avidity
+    company: Avidity Biosciences
+    company_zh: Avidity Biosciences
+    adapter: html_pdf
+    url: https://www.aviditybiosciences.com/publications
+    enabled: true
+    notes: Public RNA/AOC neuromuscular congress posters and presentations (MDA, WMS, AAN).
+
+  - id: aadi
+    company: Aadi Bioscience
+    company_zh: Aadi Bioscience
+    adapter: html_pdf
+    url: https://www.aadibio.com/publications-and-abstracts/
+    enabled: true
+    notes: Public oncology congress posters and abstracts (ASCO, ESMO, AACR, CTOS).
+
+  - id: karyopharm
+    company: Karyopharm Therapeutics
+    company_zh: Karyopharm Therapeutics
+    adapter: html_pdf
+    url: https://www.karyopharm.com/healthcare-professionals/publications-and-presentations/
+    enabled: true
+    notes: Public multiple myeloma, endometrial cancer, and myelofibrosis congress posters (ASCO, ASH, EHA, SGO).
+
+  - id: zymeworks
+    company: Zymeworks
+    company_zh: Zymeworks
+    adapter: html_pdf
+    url: https://www.zymeworks.com/publications/
+    enabled: true
+    notes: Public HER2 bispecific (zanidatamab) and ADC congress posters (ASCO, ESMO, SABCS).
+
+  - id: tango_tx
+    company: Tango Therapeutics
+    company_zh: Tango Therapeutics
+    adapter: html_pdf
+    url: https://www.tangotx.com/science/publications-posters/
+    enabled: true
+    notes: Public synthetic lethality / PRMT5 oncology posters (AACR, ENA, ASCO).

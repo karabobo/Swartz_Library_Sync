@@ -55,6 +55,14 @@ CONGRESS_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("CTOS", re.compile(r"\bCTOS\b", re.I)),
     ("NCCN", re.compile(r"\bNCCN\b", re.I)),
     ("WORLD-ADC", re.compile(r"\bWorld[\s\-_]*ADC\b", re.I)),
+    ("ECTRIMS", re.compile(r"\bECTRIMS\b", re.I)),
+    ("ACTRIMS", re.compile(r"\bACTRIMS\b", re.I)),
+    ("AAN", re.compile(r"\bAAN\b")),
+    ("EAN", re.compile(r"\bEAN\b")),
+    ("MDA", re.compile(r"\bMDA\b")),
+    ("WMS", re.compile(r"\bWMS\b")),
+    ("CMSC", re.compile(r"\bCMSC\b", re.I)),
+    ("IWWM", re.compile(r"\bIWWM\b", re.I)),
 )
 
 YEAR_RE = re.compile(r"(?<!\d)(20(?:1[89]|2\d|3[0-2]))(?!\d)")
