@@ -1,0 +1,74 @@
+# Curated registry of verified public pharma & biotech congress poster / presentation portals.
+# Only publicly accessible direct-PDF or open-portal sources are included (no login/CAPTCHA bypass).
+sources:
+  - id: daiichi_sankyo
+    company: Daiichi Sankyo
+    company_zh: 第一三共
+    adapter: daiichi_sankyo
+    url: https://datasourcebydaiichisankyo.com/congresses
+    enabled: true
+    notes: Public DataSource congress hub covering ASCO, ESMO, WCLC, EHA, SABCS, ESMO Gyn, etc.
+
+  - id: beone
+    company: BeOne Medicines
+    company_zh: 百济神州
+    adapter: beone
+    url: https://www.beonemedinfo.com/congresses-publications
+    enabled: true
+    notes: Public BeOne MedInfo congress posters, oral presentations, and abstracts.
+
+  - id: nuvalent
+    company: Nuvalent
+    company_zh: Nuvalent
+    adapter: sanity_publications
+    url: https://nuvalent.com/publications
+    enabled: true
+    notes: Public Sanity CDN PDFs (ROS1, ALK, HER2 congress posters & presentations).
+
+  - id: nuvation_bio
+    company: Nuvation Bio
+    company_zh: Nuvation Bio
+    adapter: html_pdf
+    url: https://nuvationbio.com/publications/
+    enabled: true
+    notes: Public scientific publications and ASCO/ESMO/WCLC posters.
+
+  - id: legend_biotech
+    company: Legend Biotech
+    company_zh: 传奇生物
+    adapter: html_pdf
+    url: https://legendbiotech.com/conference-materials/
+    enabled: true
+    notes: Public conference materials and posters (CAR-T / oncology).
+
+  - id: bicycle
+    company: Bicycle Therapeutics
+    company_zh: Bicycle Therapeutics
+    adapter: html_pdf
+    url: https://www.bicycletherapeutics.com/media/science-publications/
+    enabled: true
+    notes: Public science publications and congress posters (ASCO, ESMO, AACR, SITC).
+
+  - id: ideaya
+    company: IDEAYA Biosciences
+    company_zh: IDEAYA Biosciences
+    adapter: html_pdf
+    url: https://www.ideayabio.com/publications
+    enabled: true
+    notes: Public precision oncology congress posters and presentations.
+
+  - id: adaptimmune
+    company: Adaptimmune
+    company_zh: Adaptimmune
+    adapter: html_pdf
+    url: https://www.adaptimmune.com/technology/publications
+    enabled: true
+    notes: Public TCR cell therapy congress posters and publications.
+
+  - id: immunocore
+    company: Immunocore
+    company_zh: Immunocore
+    adapter: html_pdf
+    url: https://www.immunocore.com/science
+    enabled: true
+    notes: Public ImmTAC scientific posters and presentations.

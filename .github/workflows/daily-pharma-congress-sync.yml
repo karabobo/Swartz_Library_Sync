@@ -1,0 +1,84 @@
+name: Daily Pharma Congress Posters & Presentations Sync
+
+on:
+  schedule:
+    # Daily at 07:00 Beijing Time (23:00 UTC), 1 hour after NCCN sync
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: 'Optional comma-separated source IDs (e.g. daiichi_sankyo,beone,nuvalent; empty = all)'
+        required: false
+        default: ''
+        type: string
+      min_year:
+        description: 'Minimum congress year to collect (e.g. 2025 or 2026)'
+        required: false
+        default: '2025'
+        type: string
+      include_types:
+        description: 'Document types to collect (poster,oral,presentation)'
+        required: false
+        default: 'poster,oral,presentation'
+        type: string
+      limit:
+        description: 'Optional max new PDFs per run (empty = no limit)'
+        required: false
+        default: ''
+        type: string
+      target_folder:
+        description: 'Target folder inside VeraMed_Library on Google Drive'
+        required: false
+        default: '00_Inbox'
+        type: string
+      dry_run:
+        description: 'Discover updates without downloading/uploading PDFs'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: pharma-congress-daily-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Pharma Congress sync to Google Drive
+        env:
+          PYTHONPATH: src
+          PHARMA_SOURCES: ${{ inputs.sources || vars.PHARMA_SOURCES || '' }}
+          PHARMA_MIN_YEAR: ${{ inputs.min_year || vars.PHARMA_MIN_YEAR || '2025' }}
+          PHARMA_INCLUDE_TYPES: ${{ inputs.include_types || vars.PHARMA_INCLUDE_TYPES || 'poster,oral,presentation' }}
+          PHARMA_LIMIT: ${{ inputs.limit || '' }}
+          PHARMA_REQUEST_DELAY_SECONDS: '1.2'
+          PHARMA_MAX_CONCURRENCY: '2'
+          GDRIVE_TOKEN_JSON: ${{ secrets.GDRIVE_TOKEN_JSON }}
+          GDRIVE_ROOT_FOLDER: ${{ vars.GDRIVE_ROOT_FOLDER || 'VeraMed_Library' }}
+          GDRIVE_TARGET_FOLDER: ${{ inputs.target_folder || vars.GDRIVE_TARGET_FOLDER || '00_Inbox' }}
+          GDRIVE_STATE_FOLDER: '.pharma_congress_state'
+          GDRIVE_SYNC_STATE: 'true'
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+          PHARMA_NOTIFY_ON: 'changes'
+          PHARMA_NOTIFY_TITLE: '药企顶会 Poster/PPT 自动更新（已同步至 Google Drive）'
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            FLAGS="--dry-run"
+          fi
+          python -m pharma_congress $FLAGS
