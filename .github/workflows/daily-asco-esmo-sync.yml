@@ -1,0 +1,79 @@
+name: Daily ASCO & ESMO Guidelines Sync to Google Drive
+
+on:
+  schedule:
+    # Daily at 06:30 Beijing Time (22:30 UTC), between NCCN (06:00) and Pharma Congress (07:00)
+    - cron: '30 22 * * *'
+  workflow_dispatch:
+    inputs:
+      orgs:
+        description: 'Organizations to sync (ASCO,ESMO or ASCO or ESMO)'
+        required: false
+        default: 'ASCO,ESMO'
+        type: string
+      min_year:
+        description: 'Minimum publication year (e.g. 2023 or 2025)'
+        required: false
+        default: '2023'
+        type: string
+      limit:
+        description: 'Optional max new guidelines per run (empty = all)'
+        required: false
+        default: ''
+        type: string
+      target_folder:
+        description: 'Target folder inside VeraMed_Library on Google Drive'
+        required: false
+        default: '00_Inbox'
+        type: string
+      dry_run:
+        description: 'Discover updates without downloading/uploading PDFs'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: asco-esmo-daily-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run ASCO & ESMO Guidelines sync to Google Drive
+        env:
+          PYTHONPATH: src
+          GUIDELINE_ORGS: ${{ inputs.orgs || vars.GUIDELINE_ORGS || 'ASCO,ESMO' }}
+          GUIDELINE_MIN_YEAR: ${{ inputs.min_year || vars.GUIDELINE_MIN_YEAR || '2023' }}
+          GUIDELINE_LIMIT: ${{ inputs.limit || '' }}
+          GUIDELINE_REQUEST_DELAY_SECONDS: '0.6'
+          GUIDELINE_MAX_CONCURRENCY: '3'
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          GDRIVE_TOKEN_JSON: ${{ secrets.GDRIVE_TOKEN_JSON }}
+          GDRIVE_ROOT_FOLDER: ${{ vars.GDRIVE_ROOT_FOLDER || 'VeraMed_Library' }}
+          GDRIVE_TARGET_FOLDER: ${{ inputs.target_folder || vars.GDRIVE_TARGET_FOLDER || '00_Inbox' }}
+          GDRIVE_STATE_FOLDER: '.asco_esmo_state'
+          GDRIVE_SYNC_STATE: 'true'
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+          GUIDELINE_NOTIFY_ON: 'changes'
+          GUIDELINE_NOTIFY_TITLE: 'ASCO / ESMO 指南自动更新（已同步至 Google Drive）'
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            FLAGS="--dry-run"
+          fi
+          python -m guideline_sync $FLAGS
