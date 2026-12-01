@@ -30,11 +30,11 @@ class Settings:
     request_delay_seconds: float = 0.6
     max_concurrency: int = 3
     openalex_api_key: str = ""
-    contact_email: str = "veramed@example.org"
+    contact_email: str = "swartz@example.org"
     # Google Drive sync
     gdrive_token_json: str = ""
     gdrive_token_file: str = ""
-    gdrive_root_folder: str = "VeraMed_Library"
+    gdrive_root_folder: str = "Swartz_Library"
     gdrive_target_folder: str = "00_Inbox"
     gdrive_state_folder: str = ".asco_esmo_state"
     gdrive_sync_state: bool = True
@@ -50,7 +50,7 @@ class Settings:
         dl_raw = os.environ.get("GUIDELINE_DOWNLOAD_DIR", "").strip()
         oa_key = (
             os.environ.get("OPENALEX_API_KEY", "").strip()
-            or os.environ.get("VERAMED_OPENALEX_API_KEY", "").strip()
+            or os.environ.get("SWARTZ_OPENALEX_API_KEY", "").strip()
         )
         return cls(
             orgs=_env_orgs("GUIDELINE_ORGS", ("ASCO", "ESMO")),
@@ -62,10 +62,10 @@ class Settings:
             request_delay_seconds=float(os.environ.get("GUIDELINE_REQUEST_DELAY_SECONDS", "0.6")),
             max_concurrency=max(1, int(os.environ.get("GUIDELINE_MAX_CONCURRENCY", "3"))),
             openalex_api_key=oa_key,
-            contact_email=os.environ.get("VERAMED_CONTACT_EMAIL", "veramed@example.org").strip(),
+            contact_email=os.environ.get("SWARTZ_CONTACT_EMAIL", "swartz@example.org").strip(),
             gdrive_token_json=os.environ.get("GDRIVE_TOKEN_JSON", "").strip(),
             gdrive_token_file=os.environ.get("GDRIVE_TOKEN_FILE", "").strip(),
-            gdrive_root_folder=os.environ.get("GDRIVE_ROOT_FOLDER", "VeraMed_Library").strip() or "VeraMed_Library",
+            gdrive_root_folder=os.environ.get("GDRIVE_ROOT_FOLDER", "Swartz_Library").strip() or "Swartz_Library",
             gdrive_target_folder=os.environ.get("GDRIVE_TARGET_FOLDER", "00_Inbox").strip() or "00_Inbox",
             gdrive_state_folder=os.environ.get("GDRIVE_STATE_FOLDER", ".asco_esmo_state").strip() or ".asco_esmo_state",
             gdrive_sync_state=_env_bool("GDRIVE_SYNC_STATE", True),

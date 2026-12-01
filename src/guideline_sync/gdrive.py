@@ -133,7 +133,7 @@ class GoogleDriveSync:
         if not existing:
             metadata["parents"] = [parent_id]
 
-        boundary = "===veramed_guideline_boundary==="
+        boundary = "===swartz_guideline_boundary==="
         body = (
             f"--{boundary}\r\n"
             "Content-Type: application/json; charset=UTF-8\r\n\r\n"

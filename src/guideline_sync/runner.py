@@ -41,7 +41,7 @@ def save_local_manifest(path: Path, manifest: dict[str, Any]) -> None:
 
 async def run_sync(settings: Settings) -> SyncSummary:
     summary = SyncSummary()
-    headers = {"User-Agent": f"VeraMed-GuidelineSync/1.0 (mailto:{settings.contact_email})"}
+    headers = {"User-Agent": f"Swartz-GuidelineSync/1.0 (mailto:{settings.contact_email})"}
 
     async with httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(60.0, connect=20.0), follow_redirects=True) as client:
         drive: GoogleDriveSync | None = GoogleDriveSync(settings, client=client) if settings.gdrive_enabled else None

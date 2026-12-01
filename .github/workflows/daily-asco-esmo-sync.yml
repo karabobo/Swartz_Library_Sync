@@ -22,7 +22,7 @@ on:
         default: ''
         type: string
       target_folder:
-        description: 'Target folder inside VeraMed_Library on Google Drive'
+        description: 'Target folder inside Swartz_Library on Google Drive'
         required: false
         default: '00_Inbox'
         type: string
@@ -63,7 +63,7 @@ jobs:
           GUIDELINE_MAX_CONCURRENCY: '3'
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           GDRIVE_TOKEN_JSON: ${{ secrets.GDRIVE_TOKEN_JSON }}
-          GDRIVE_ROOT_FOLDER: ${{ vars.GDRIVE_ROOT_FOLDER || 'VeraMed_Library' }}
+          GDRIVE_ROOT_FOLDER: ${{ vars.GDRIVE_ROOT_FOLDER || 'Swartz_Library' }}
           GDRIVE_TARGET_FOLDER: ${{ inputs.target_folder || vars.GDRIVE_TARGET_FOLDER || '00_Inbox' }}
           GDRIVE_STATE_FOLDER: '.asco_esmo_state'
           GDRIVE_SYNC_STATE: 'true'

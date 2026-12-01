@@ -27,7 +27,7 @@ on:
         default: ''
         type: string
       target_folder:
-        description: 'Target folder inside VeraMed_Library on Google Drive'
+        description: 'Target folder inside Swartz_Library on Google Drive'
         required: false
         default: '00_Inbox'
         type: string
@@ -68,7 +68,7 @@ jobs:
           PHARMA_REQUEST_DELAY_SECONDS: '1.2'
           PHARMA_MAX_CONCURRENCY: '2'
           GDRIVE_TOKEN_JSON: ${{ secrets.GDRIVE_TOKEN_JSON }}
-          GDRIVE_ROOT_FOLDER: ${{ vars.GDRIVE_ROOT_FOLDER || 'VeraMed_Library' }}
+          GDRIVE_ROOT_FOLDER: ${{ vars.GDRIVE_ROOT_FOLDER || 'Swartz_Library' }}
           GDRIVE_TARGET_FOLDER: ${{ inputs.target_folder || vars.GDRIVE_TARGET_FOLDER || '00_Inbox' }}
           GDRIVE_STATE_FOLDER: '.pharma_congress_state'
           GDRIVE_SYNC_STATE: 'true'

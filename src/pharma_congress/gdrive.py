@@ -175,7 +175,7 @@ class GoogleDriveSync:
         if not existing:
             metadata["parents"] = [parent_id]
 
-        boundary = "===veramed_congress_boundary==="
+        boundary = "===swartz_congress_boundary==="
         body = (
             f"--{boundary}\r\n"
             "Content-Type: application/json; charset=UTF-8\r\n\r\n"

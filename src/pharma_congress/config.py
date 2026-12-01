@@ -35,7 +35,7 @@ class Settings:
     # Google Drive sync
     gdrive_token_json: str = ""
     gdrive_token_file: str = ""
-    gdrive_root_folder: str = "VeraMed_Library"
+    gdrive_root_folder: str = "Swartz_Library"
     gdrive_target_folder: str = "00_Inbox"
     gdrive_state_folder: str = ".pharma_congress_state"
     gdrive_sync_state: bool = True
@@ -63,7 +63,7 @@ class Settings:
             max_concurrency=max(1, int(os.environ.get("PHARMA_MAX_CONCURRENCY", "2"))),
             gdrive_token_json=os.environ.get("GDRIVE_TOKEN_JSON", "").strip(),
             gdrive_token_file=os.environ.get("GDRIVE_TOKEN_FILE", "").strip(),
-            gdrive_root_folder=os.environ.get("GDRIVE_ROOT_FOLDER", "VeraMed_Library").strip() or "VeraMed_Library",
+            gdrive_root_folder=os.environ.get("GDRIVE_ROOT_FOLDER", "Swartz_Library").strip() or "Swartz_Library",
             gdrive_target_folder=os.environ.get("GDRIVE_TARGET_FOLDER", "00_Inbox").strip() or "00_Inbox",
             gdrive_state_folder=os.environ.get("GDRIVE_STATE_FOLDER", ".pharma_congress_state").strip() or ".pharma_congress_state",
             gdrive_sync_state=_env_bool("GDRIVE_SYNC_STATE", True),

@@ -1,6 +1,6 @@
-# VeraMed Library Sync（医学指南 & 药企顶会资料统一自动同步器）
+# Swartz Library Sync（医学指南 & 药企顶会资料统一自动同步器）
 
-将两套 100% 公开合规的医学资料自动收集器整合在同一个仓库内，共享一套 Secrets 与 Google Drive 投递流水线，每天定时增量抓取并投递至 `VeraMed_Library/00_Inbox/`，由 VeraMed 后台自动识别归档，并支持飞书卡片变更通知。
+将两套 100% 公开合规的医学资料自动收集器整合在同一个仓库内，共享一套 Secrets 与 Google Drive 投递流水线，每天定时增量抓取并投递至 `Swartz_Library/00_Inbox/`，由 Swartz 后台自动识别归档，并支持飞书卡片变更通知。
 
 ## 包含两条独立定时流水线
 

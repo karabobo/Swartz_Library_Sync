@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "veramed-library-sync"
+name = "swartz-library-sync"
 version = "0.2.0"
-description = "Unified automated collectors for Open-Access ASCO/ESMO Guidelines and public Pharma/Biotech Congress Posters & Presentations, synced to Google Drive for VeraMed."
+description = "Unified automated collectors for Open-Access ASCO/ESMO Guidelines and public Pharma/Biotech Congress Posters & Presentations, synced to Google Drive for Swartz."
 requires-python = ">=3.11"
 dependencies = [
   "httpx>=0.27,<1",
